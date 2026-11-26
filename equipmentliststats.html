@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Stylesheet for mainpage -->
+<link rel="stylesheet" href="./styles/equipstyle.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Datatable information -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.css" />
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.js"></script>
+    <script src="./equiptable2.js"></script>
+<!-- Merriweather font information -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet">
+<!-- Website tab icon (it's Majellan!)   -->
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <title>DQT Equipment List (Stat Rolls)</title>
+</head>
+
+<body>
+  <h1>Equipment List (Stat Rolls)</h1>
+  <div id="menu">
+    <a href="./index.html" class="switchpage">Unit List</a>
+    <a href="./abilitylist.html" class="switchpage">Ability List</a>
+    <a href="./perklist.html" class="switchpage">Perk List</a>
+    <a href="./statuschanges.html" class="switchpage">Status Changes List</a>
+    <a class="currentpage">Equipment List</a>
+  </div>
+  
+  <div id="filter">
+    <label class="form">Filters:</label>
+    <form name="formslot">
+      <label class="filterheader">Equip. Slot:</label>
+      <label>
+        <input type="radio" name="slot" value="0">
+        <img class="buttons" title="Weapon" src="./images/Equipment/Filters/ShadowWeapon.png">
+      </label>
+      <label>
+        <input type="radio" name="slot" value="1">
+        <img class="buttons" title="Armour" src="./images/Equipment/Filters/ShadowArmour.png">
+      </label>
+      <label>
+        <input type="radio" name="slot" value="2">
+        <img class="buttons" title="Accessory" src="./images/Equipment/Filters/ShadowAccessory.png">
+      <label>
+        <input type="radio" name="slot" value checked="checked">
+        <img class="buttons" title="ALL" src="./images/Family/FilterAll.png">
+      </label>
+    </form>
+  </div>
+  </div>
+
+  <p>Note: Anything denoted with an * is using an unofficial translation<br><div class="subtext">The highest possible stat rolls of most equipment is shown below. Rank D-A weapons and rank B armours are not included below as their stats are too low to be worth considering. <a href="./equipmentlist.html" class="white">Click here</a> to return to the previous table, which focuses on the origin of the equipment and their three rainbow alchemy rolls</div></p>
+
+  <table id="myTable" class="display">
+    <thead>
+      <tr>
+<!-- Table headers: Icon column cannot be sorted, whiel FilterTB and FilterCB are hidden from view -->
+        <th scope="col" style="min-width:70px;">Name</th>
+        <th scope="col">Icon <!--(put group here)--></th>
+        <th scope="col">HP</th>
+        <th scope="col">MP</th>
+        <th scope="col">ATK</th>
+        <th scope="col">DEF</th>
+        <th scope="col">AGL</th>
+        <th scope="col">WIS</th>
+        <th scope="col">Roles</th>
+        <th scope="col">Limitations</th>
+      </tr>
+    </thead>
+    <tbody>
+    <!--Accessories-->
+    <div>
+        <tr>
+            <td>Tough Guy Tatoo<br><div class="jp">いかりのタトゥー</div></td>
+            <td><img src="./images/Equipment/ToughGuyTatoo.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>45</td>
+            <td>37</td>
+            <td>50</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Rubber Earrings<br><div class="jp">雷のイヤリング</div></td>
+            <td><img src="./images/Equipment/RubberEarrings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Ruby of Protection<br><div class="jp">まもりのルビー</div></td>
+            <td><img src="./images/Equipment/RubyofProtection.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>33</td>
+            <td>39</td>
+            <td>-</td>
+            <td>54</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Flashy Necklace<br><div class="jp">めざめのネックレス</div></td>
+            <td><img src="./images/Equipment/FlashyNecklace.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>50</td>
+            <td>-</td>
+            <td>55</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Full Moon Ring<br><div class="jp">まんげつのリング</div></td>
+            <td><img src="./images/Equipment/FullMoonRing.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Anti-Freeze Earrings<br><div class="jp">氷のイヤリング</div></td>
+            <td><img src="./images/Equipment/AntiFreezeEarrings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Meteorite Bracer<br><div class="jp">ほしふるうでわ</div></td>
+            <td><img src="./images/Equipment/MeteoriteBracer.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>45</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Ring of Clarity<br><div class="jp">りせいのリング</div></td>
+            <td><img src="./images/Equipment/RingofClarity.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Mirror Earrings<br><div class="jp">光のイヤリング</div></td>
+            <td><img src="./images/Equipment/MirrorEarrings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Life Bracer<br><div class="jp">命のブレスレット</div></td>
+            <td><img src="./images/Equipment/LifeBracer.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>49</td>
+            <td>-</td>
+            <td>-</td>
+            <td>38</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Asbestos Earrings<br><div class="jp">炎のイヤリング</div></td>
+            <td><img src="./images/Equipment/AsbestosEarrings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Angel's Sandals<br><div class="jp">天使のサンダル</div></td>
+            <td><img src="./images/Equipment/AngelsSandals.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>39</td>
+            <td>7</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Dragon's Scale<br><div class="jp">りゅうのうろこ</div></td>
+            <td><img src="./images/Equipment/DragonScale.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>55</td>
+            <td>-</td>
+            <td>50</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Safety Goggles<br><div class="jp">ぐるぐるメガネ</div></td>
+            <td><img src="./images/Equipment/SafetyGoggles.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Gloomy Gloves<br><div class="jp">くらやみのミトン</div></td>
+            <td><img src="./images/Equipment/GloomyGloves.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Expert Bracer*<br><div class="jp">たつじんのうでわ</div></td>
+            <td><img src="./images/Equipment/ExpertBracer.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>55</td>
+            <td>-</td>
+            <td>50</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Aerofoil Earrings<br><div class="jp">風のイヤリング</div></td>
+            <td><img src="./images/Equipment/AerofoilEarrings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Wasteband<br><div class="jp">のろいのベルト</div></td>
+            <td><img src="./images/Equipment/Wasteband.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>33</td>
+            <td>39</td>
+            <td>-</td>
+            <td>59</td>
+            <td>-10</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Wise Guy Tattoo*<br><div class="jp">さとりのタトゥー</div><span style="display:none;">&</span></td>
+            <td><img src="./images/Equipment/WiseGuyTattoo.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>45</td>
+            <td>-</td>
+            <td>50</td>
+            <td>-</td>
+            <td>37</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Devil's Dice*<br><div class="jp">悪魔のダイス</div></td>
+            <td><img src="./images/Equipment/DevilDice.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-30</td>
+            <td>39</td>
+            <td>28</td>
+            <td>-</td>
+            <td>-</td>
+            <td>28</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Heatproof Earrings*<br><div class="jp">閃熱のイヤリング</div></td>
+            <td><img src="./images/Equipment/HeatproofEarrings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Thundara Materia<br><div class="jp">サンダラのマテリア</div></td>
+            <td><img src="./images/Equipment/ThundaraMateria.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Fira Materia<br><div class="jp">ファイラのマテリア</div></td>
+            <td><img src="./images/Equipment/FiraMateria.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Blizzara Materia<br><div class="jp">ブリザラのマテリア</div></td>
+            <td><img src="./images/Equipment/BlizzaraMateria.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>MP Up Materia<br><div class="jp">ＭＰアップのマテリア</div></td>
+            <td><img src="./images/Equipment/MPUpMateria.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>54</td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Aerofoil Piercings*<br><div class="jp">風のピアス</div></td>
+            <td><img src="./images/Equipment/AerofoilPiercings.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Icy Choker*<br><div class="jp">氷のチョーカー</div></td>
+            <td><img src="./images/Equipment/IcyChoker.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>39</td>
+            <td>34</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Sizzling Pipe*<br><div class="jp">閃熱のパイプ</div></td>
+            <td><img src="./images/Equipment/SizzlingPipe.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>49</td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Bright Bracer*<br><div class="jp">光のうでわ</div></td>
+            <td><img src="./images/Equipment/BrightBracer.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>49</td>
+            <td>-</td>
+            <td>39</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Dolphin Statue<br><div class="jp">イルカ像</div></td>
+            <td><img src="./images/Equipment/DolphinStatue.png" class="wpn"><span style="display:none;">2</span></td>
+            <td>-</td>
+            <td>50</td>
+            <td>-</td>
+            <td>60</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+    </div>
+    <!-- Armours  -->
+    <div>
+        <tr>
+            <td>Hela's Armour<br><div class="jp">まじんのよろい</div></td>
+            <td><img src="./images/Equipment/HelasArmour.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>105</td>
+            <td>-</td>
+            <td>-</td>
+            <td>95</td>
+            <td>-20</td>
+            <td>-</td>
+            <td><img class="roles" src="./images/Role/AttackType.png"><br><img class="roles" src="./images/Role/DefenceType.png"></td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Dai's Armour<br><div class="jp">ダイの鎧</div></td>
+            <td><img src="./images/Equipment/DaisArmour.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>102</td>
+            <td>-</td>
+            <td>-</td>
+            <td>68</td>
+            <td>-</td>
+            <td>-</td>
+            <td><img class="roles" src="./images/Role/AttackType.png"><br><img class="roles" src="./images/Role/DefenceType.png"></td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Abyss Robe<br><div class="jp">深淵のローブ</div></td>
+            <td><img src="./images/Equipment/AbyssRobe.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>37</td>
+            <td>-</td>
+            <td>31</td>
+            <td><img class="roles" src="./images/Role/MagicType.png"><br><img class="roles" src="./images/Role/SupportType.png"><br><img class="roles" src="./images/Role/DebuffType.png"></td>
+            <td><img src="./images/Family/FamilyUndead.png"> <br><div class="jp">Undead Units Only</div></td>
+        </tr>
+        <tr>
+            <td>Auroral Armour<br><div class="jp">ひかりのよろい</div></td>
+            <td><img src="./images/Equipment/AuroralArmour.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>102</td>
+            <td>-</td>
+            <td>-</td>
+            <td>68</td>
+            <td>-</td>
+            <td>-</td>
+            <td><img class="roles" src="./images/Role/AttackType.png"><br><img class="roles" src="./images/Role/DefenceType.png"></td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Beastly Armour<br><div class="jp">ビーストアーマー</div></td>
+            <td><img src="./images/Equipment/BeastlyArmour.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>90</td>
+            <td>-</td>
+            <td>-</td>
+            <td>55</td>
+            <td>-</td>
+            <td>-</td>
+            <td><img class="roles" src="./images/Role/AttackType.png"><br><img class="roles" src="./images/Role/DefenceType.png"></td>
+            <td><img src="./images/Family/FamilyBeast.png"> <br><div class="jp">Beast Units Only</div></td>
+        </tr>
+        <tr>
+            <td>Beastly Jacket<br><div class="jp">牙獣のジャケット</div></td>
+            <td><img src="./images/Equipment/BeastlyJacket.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>21</td>
+            <td>35</td>
+            <td>-</td>
+            <td><img class="roles" src="./images/Role/AttackType.png"><br><img class="roles" src="./images/Role/SupportType.png"><br><img class="roles" src="./images/Role/DebuffType.png"></td>
+            <td><img src="./images/Family/FamilyBeast.png"> <br><div class="jp">Beast Units Only</div></td>
+        </tr>
+        <tr>
+            <td>Beast Shield<br><div class="jp">ビーストシールド</div></td>
+            <td><img src="./images/Equipment/BeastShield.png" class="wpn"><span style="display:none;">1</span></td>
+            <td>57</td>
+            <td>-</td>
+            <td>-</td>
+            <td>42</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td><img src="./images/Family/FamilyBeast.png"> <br><div class="jp">Beast Units Only</div></td>
+        </tr>
+    </div>
+    <!-- Weapons  -->
+    <div>
+        <tr>
+            <td>Ace Halberd<br><div class="jp">キングハルバード</div></td>
+            <td><img src="./images/Equipment/AceHalberd.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>201</td>
+            <td>-</td>
+            <td>58</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Demon King Axe<br><div class="jp">天魔のオノ</div></td>
+            <td><img src="./images/Equipment/DemonKingAxe.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>195</td>
+            <td>-</td>
+            <td>58</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Aurora Staff<br><div class="jp">オーロラの杖</div></td>
+            <td><img src="./images/Equipment/AuroraStaff.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>-</td>
+            <td>83</td>
+            <td>-</td>
+            <td>-</td>
+            <td>51</td>
+            <td>58</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Beastmaster Claws<br><div class="jp">じゅうおうのツメ</div></td>
+            <td><img src="./images/Equipment/BeastmasterClaws.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>-</td>
+            <td>-</td>
+            <td>30</td>
+            <td>-</td>
+            <td>102</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Miracle Sword<br><div class="jp">きせきのつるぎ</div></td>
+            <td><img src="./images/Equipment/MiracleSword.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>306</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Divine Staff<br><div class="jp">天帝の杖</div></td>
+            <td><img src="./images/Equipment/DivineStaff.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>-</td>
+            <td>69</td>
+            <td>-</td>
+            <td>-</td>
+            <td>68</td>
+            <td>66</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Dragonforge Axe<br><div class="jp">剛熱竜の斧</div></td>
+            <td><img src="./images/Equipment/DragonforgeAxe.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>201</td>
+            <td>54</td>
+            <td>58</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Kaleidocat Scratcher<br><div class="jp">マーブルンステッキ</div></td>
+            <td><img src="./images/Equipment/KaleidocatScratcher.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>-</td>
+            <td>72</td>
+            <td>-</td>
+            <td>-</td>
+            <td>51</td>
+            <td>58</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Better Horde Hammer<br><div class="jp">百獣のハンマー改</div></td>
+            <td><img src="./images/Equipment/BetterHordeHammer.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>201</td>
+            <td>57</td>
+            <td>64</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td><img src="./images/Family/FamilyBeast.png"> <br><div class="jp">Beast Units Only</div></td>
+        </tr>
+        <tr>
+            <td>Bitter Sword<br><div class="jp">ブラックビターソード</div></td>
+            <td><img src="./images/Equipment/BitterSword.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>41</td>
+            <td>-</td>
+            <td>54</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Blade of the Mark<br><div class="jp">宝具の剣</div></td>
+            <td><img src="./images/Equipment/BladeoftheMark.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Flaming Sword of Legend*<br><div class="jp">炎の宝剣</div></td>
+            <td><img src="./images/Equipment/TreasuredSwordFlames.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Flashy Sword of Legend*<br><div class="jp">閃熱の宝剣</div></td>
+          <td><img src="./images/Equipment/TreasuredSwordFlares.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Icy Sword of Legend*<br><div class="jp">氷の宝剣</div></td>
+            <td><img src="./images/Equipment/TreasuredSwordIce.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Windy Sword of Legend*<br><div class="jp">風の宝剣</div></td>
+            <td><img src="./images/Equipment/TreasuredSwordWind.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Bright Sword of Legend*<br><div class="jp">光の宝剣</div></td>
+            <td><img src="./images/Equipment/TreasuredSwordLight.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Lightning Sword of Legend*<br><div class="jp">雷の宝剣</div></td>
+            <td><img src="./images/Equipment/TreasuredSwordThunder.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Gloomy Sword of Legend*<br><div class="jp">闇の宝剣</div></td>
+            <td><img src="./images/Equipment/TreasuredSwordDarkness.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>282</td>
+            <td>-</td>
+            <td>44</td>
+            <td>-</td>
+            <td>51</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>Fighting Champion's Axe*<br><div class="jp">闘技王のオノ</div></td>
+            <td><img src="./images/Equipment/FightingChampionAxe.png" class="wpn"><span style="display:none;">0</span></td>
+            <td>204</td>
+            <td>54</td>
+            <td>81</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+    </div>
+    </tbody>
+    </table>
+</body>
+</html>
+
+ <!--   <tr>
+            <td>Name</td>
+            <td>Copy the first two lines from equipment</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>   
+  -->
+
